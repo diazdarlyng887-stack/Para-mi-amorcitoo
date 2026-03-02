@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sorpresa Especial</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 4c0-1 1-2 3-2s3 1 3 2c0 1-3 7-3 7s-3-6-3-7zm7 0c0-1 1-2 3-2s3 1 3 2c0 1-3 7-3 7s-3-6-3-7z' fill='%23ff4f87'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #ffd8e6;
+      --bg-bottom: #ffeecf;
+      --text: #3d1d2d;
+      --accent: #ff4f87;
+      --accent-2: #ff8f5a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      font-family: "Baloo 2", cursive;
+      color: var(--text);
+      background: radial-gradient(circle at 20% 20%, #fff4f9 0%, transparent 42%),
+                  radial-gradient(circle at 80% 10%, #fff5d8 0%, transparent 38%),
+                  linear-gradient(160deg, var(--bg-top), var(--bg-bottom));
+    }
+
+    .card {
+      width: min(760px, 100%);
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid rgba(255, 255, 255, 0.6);
+      border-radius: 24px;
+      padding: 1.2rem;
+      text-align: center;
+      box-shadow: 0 16px 28px rgba(120, 40, 70, 0.2);
+    }
+
+    h1 {
+      margin: 0 0 0.6rem;
+      font-family: "Pacifico", cursive;
+      color: #c73267;
+      font-size: clamp(1.7rem, 4vw, 2.6rem);
+      font-weight: 400;
+    }
+
+    .song-box {
+      margin: 0.8rem auto 0;
+      max-width: 660px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid #ffd1e2;
+      border-radius: 16px;
+      padding: 1rem;
+      box-shadow: 0 8px 16px rgba(120, 40, 70, 0.08);
+    }
+
+    .song-title {
+      margin: 0 0 0.8rem;
+      font-weight: 700;
+      font-size: clamp(1rem, 2.5vw, 1.18rem);
+      color: #bf2f62;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    .control {
+      border: none;
+      border-radius: 999px;
+      padding: 0.62rem 1.25rem;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(60, 24, 40, 0.18);
+      transition: transform 140ms ease, box-shadow 140ms ease;
+      display: inline-block;
+    }
+
+    .control:hover {
+      transform: translateY(-2px);
+    }
+
+    .listen-btn {
+      background: linear-gradient(120deg, var(--accent), #ff6fa2, var(--accent-2));
+    }
+
+    .back-btn {
+      background: linear-gradient(120deg, var(--accent-2), #ffb55a, #e91e63);
+    }
+
+    .spark {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      overflow: hidden;
+    }
+
+    .spark span {
+      position: absolute;
+      font-size: 1rem;
+      opacity: 0;
+      animation: pop 520ms ease forwards;
+    }
+
+    @keyframes pop {
+      0% { transform: translateY(0) scale(0.6); opacity: 0; }
+      25% { opacity: 1; }
+      100% { transform: translateY(-36px) scale(1.1); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="spark" id="spark" aria-hidden="true"></div>
+  <main class="card">
+    <h1>Tu Canción Especial 💖</h1>
+    <section class="song-box" aria-label="Canción especial">
+      <p class="song-title">Canción que no puedo dejar de escuchar por qué siempre me recuerda a ti</p>
+      <div class="controls">
+        <a class="control listen-btn" id="listenBtn" href="https://youtu.be/V471kk9qrfw?si=Fq2wkiVgm839E5Zg" target="_blank" rel="noopener noreferrer">for u mi amoii</a>
+        <a class="control back-btn" href="index.html">Volver al juego</a>
+      </div>
+    </section>
+  </main>
+  <script>
+    const listenBtn = document.getElementById("listenBtn");
+    const spark = document.getElementById("spark");
+    const songUrl = "https://youtu.be/V471kk9qrfw?si=Fq2wkiVgm839E5Zg";
+
+    listenBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+
+      const popup = window.open("about:blank", "_blank", "noopener");
+      const hearts = ["💖", "💘", "✨", "💕"];
+
+      for (let i = 0; i < 16; i += 1) {
+        const p = document.createElement("span");
+        p.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        p.style.left = `${42 + Math.random() * 16}%`;
+        p.style.top = `${58 + Math.random() * 10}%`;
+        p.style.animationDelay = `${Math.random() * 120}ms`;
+        spark.appendChild(p);
+        setTimeout(() => p.remove(), 620);
+      }
+
+      setTimeout(() => {
+        if (popup) {
+          popup.location.href = songUrl;
+        } else {
+          window.open(songUrl, "_blank", "noopener");
+        }
+      }, 420);
+    });
+  </script>
+</body>
+</html>
